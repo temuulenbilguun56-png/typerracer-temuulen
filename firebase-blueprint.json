@@ -1,0 +1,31 @@
+{
+  "entities": {
+    "typeracer_scores": {
+      "title": "Typeracer High Scores",
+      "description": "Leaderboard scores for singleplayer Typeracer",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "wpm": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "errors": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "wpm", "accuracy", "errors", "createdAt"]
+    },
+    "typeracer_rooms": {
+      "title": "Typeracer Multiplayer Rooms",
+      "description": "Real-time multiplayer race rooms",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "hostId": { "type": "string" },
+        "status": { "type": "string", "enum": ["waiting", "racing", "finished"] },
+        "quote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "players": { "type": "object" }
+      },
+      "required": ["code", "status", "quote", "players"]
+    }
+  }
+}

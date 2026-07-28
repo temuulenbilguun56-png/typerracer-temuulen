@@ -1,0 +1,6 @@
+{
+  "name": "Typeracer",
+  "description": "Speed typing race game with singleplayer, real-time Firestore multiplayer, leaderboard, and interactive vehicle progress.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
