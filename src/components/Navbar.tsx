@@ -1,6 +1,5 @@
 import React from 'react';
-import { Trophy, ExternalLink, Users, Bot, Gamepad2, Sparkles } from 'lucide-react';
-import { TEMUULEN_PROFILE } from '../data/portfolioData';
+import { Trophy, Users, Bot } from 'lucide-react';
 
 export type TabType = 'portfolio' | 'typeracer' | 'multiplayer' | 'leaderboard' | 'ai';
 
@@ -42,17 +41,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
           >
             <span>🏀 Портфолио</span>
           </button>
-
-          <a
-            href="https://temuulennn.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
-            title="https://temuulennn.vercel.app/ - Шинэ цонхонд нээх"
-          >
-            <span>⌨️ Typeracer</span>
-            <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
-          </a>
 
           <button
             onClick={() => onTabChange('typeracer')}
@@ -101,20 +89,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
             <span>Temuulen AI</span>
           </button>
         </nav>
-
-        {/* Right External Vercel Link Button */}
-        <div className="flex items-center space-x-2">
-          <a
-            href={TEMUULEN_PROFILE.vercelLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 shadow-sm hover:shadow-[0_0_12px_rgba(16,185,129,0.3)]"
-            title="Typeracer-ийг Vercel дээр шинэ цонхонд нээх"
-          >
-            <span>Vercel Линк</span>
-            <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
-          </a>
-        </div>
       </div>
 
       {/* Mobile Nav Bar */}
@@ -127,15 +101,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, onTabChange }) => {
         >
           🏀 Портфолио
         </button>
-        <a
-          href="https://temuulennn.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-2.5 py-1.5 rounded-lg font-extrabold whitespace-nowrap text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 flex items-center gap-1"
-        >
-          <span>⌨️ Typeracer</span>
-          <ExternalLink className="w-3 h-3 text-emerald-400" />
-        </a>
         <button
           onClick={() => onTabChange('typeracer')}
           className={`px-2.5 py-1.5 rounded-lg font-semibold whitespace-nowrap ${

@@ -37,6 +37,7 @@ export const TyperacerMultiplayer: React.FC<TyperacerMultiplayerProps> = ({
   });
 
   const [vehicle, setVehicle] = useState<VehicleType>('car');
+  const [createLength, setCreateLength] = useState<'all' | 'short' | 'medium' | 'long' | 'xlong'>('all');
   const [joinCodeInput, setJoinCodeInput] = useState('');
   const [currentRoom, setCurrentRoom] = useState<MultiplayerRoom | null>(null);
   const [roomId, setRoomId] = useState<string | null>(null);
@@ -131,7 +132,7 @@ export const TyperacerMultiplayer: React.FC<TyperacerMultiplayerProps> = ({
     setErrorMsg('');
 
     const randomCode = Math.random().toString(36).substring(2, 8).toUpperCase();
-    const selectedQuote = getRandomQuote();
+    const selectedQuote = getRandomQuote(createLength);
 
     const initialPlayer: PlayerProgress = {
       id: myPlayerId,
@@ -408,6 +409,35 @@ export const TyperacerMultiplayer: React.FC<TyperacerMultiplayerProps> = ({
               <p className="text-xs text-slate-400 mt-1 leading-relaxed">
                 Шинэ өрөө үүсгэж 6 оронтой код аван найзуудаа урин тэмцээн эхлүүлээрэй.
               </p>
+
+              {/* Length selection */}
+              <div className="mt-4 pt-3 border-t border-slate-800 space-y-1.5">
+                <label className="block text-[11px] font-mono font-bold text-slate-300">
+                  ӨГҮҮЛБЭРИЙН УРТ ХЭМЖЭЭ:
+                </label>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {[
+                    { key: 'all', label: 'Холимог' },
+                    { key: 'short', label: 'Богино (~80)' },
+                    { key: 'medium', label: 'Дунд (~180)' },
+                    { key: 'long', label: 'Урт (~350)' },
+                    { key: 'xlong', label: '🔥 Маш урт (~500+)' }
+                  ].map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => setCreateLength(item.key as any)}
+                      className={`px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all text-left ${
+                        createLength === item.key
+                          ? 'bg-indigo-600 text-white border border-indigo-400 shadow-[0_0_10px_rgba(99,102,241,0.3)]'
+                          : 'bg-slate-950 text-slate-400 border border-slate-800 hover:text-slate-200'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
 
             <button

@@ -17,7 +17,8 @@ export const TyperacerSingle: React.FC<TyperacerSingleProps> = ({
   onViewLeaderboard,
   onOpenMultiplayer
 }) => {
-  const [quote, setQuote] = useState<Quote>(getRandomQuote());
+  const [lengthFilter, setLengthFilter] = useState<'all' | 'short' | 'medium' | 'long' | 'xlong'>('all');
+  const [quote, setQuote] = useState<Quote>(() => getRandomQuote('all'));
   const [userInput, setUserInput] = useState('');
   const [vehicle, setVehicle] = useState<VehicleType>('car');
   const [playerName, setPlayerName] = useState(() => {
@@ -206,8 +207,9 @@ export const TyperacerSingle: React.FC<TyperacerSingleProps> = ({
   };
 
   // Restart Game / "Дахин тоглох"
-  const handleRestart = () => {
-    setQuote(getRandomQuote());
+  const handleRestart = (overrideFilter?: 'all' | 'short' | 'medium' | 'long' | 'xlong') => {
+    const activeFilter = overrideFilter || lengthFilter;
+    setQuote(getRandomQuote(activeFilter));
     setUserInput('');
     setStartTime(null);
     setEndTime(null);
@@ -340,6 +342,37 @@ export const TyperacerSingle: React.FC<TyperacerSingleProps> = ({
           </button>
         </div>
 
+        {/* Text Length Selector Toolbar */}
+        <div className="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-mono font-bold text-slate-300 mr-1 flex items-center gap-1">
+            <span>📏 ТЕКСТИЙН УРТ:</span>
+          </span>
+          {[
+            { key: 'all', label: 'Холимог' },
+            { key: 'short', label: 'Богино (~80)' },
+            { key: 'medium', label: 'Дунд (~180)' },
+            { key: 'long', label: 'Урт өгүүлбэр (~350)' },
+            { key: 'xlong', label: '🔥 Маш урт параграф (~500+)' }
+          ].map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              onClick={() => {
+                const filterKey = item.key as any;
+                setLengthFilter(filterKey);
+                handleRestart(filterKey);
+              }}
+              className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold transition-all ${
+                lengthFilter === item.key
+                  ? 'bg-emerald-500 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.3)]'
+                  : 'bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+
         {/* Expandable Custom Text Input */}
         {showCustomInput && (
           <div className="mt-3 bg-slate-950 border border-indigo-500/30 rounded-xl p-3 space-y-2 animate-in fade-in duration-200">
@@ -383,10 +416,15 @@ export const TyperacerSingle: React.FC<TyperacerSingleProps> = ({
       {/* Typing Race Card */}
       <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-8 shadow-2xl space-y-6 relative backdrop-blur-md">
         {/* Category & Difficulty Tag */}
-        <div className="flex justify-between items-center text-xs">
-          <span className="bg-slate-950 text-slate-300 px-3 py-1 rounded-lg font-mono border border-slate-800">
-            СЭДЭВ: <strong className="text-emerald-400 capitalize">{quote.category}</strong> ({quote.author})
-          </span>
+        <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="bg-slate-950 text-slate-300 px-3 py-1 rounded-lg font-mono border border-slate-800">
+              СЭДЭВ: <strong className="text-emerald-400 capitalize">{quote.category}</strong> ({quote.author})
+            </span>
+            <span className="bg-slate-950 text-indigo-300 px-2.5 py-1 rounded-lg font-mono border border-slate-800">
+              {quote.text.length} үсэг ({quote.text.split(' ').length} үг)
+            </span>
+          </div>
           <div className="flex items-center gap-3 font-mono text-slate-400">
             <span className="flex items-center gap-1">
               <Zap className="w-4 h-4 text-emerald-400" />

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Trophy, Users, Sparkles, Code2, Heart, Award, ArrowUpRight } from 'lucide-react';
+import { Trophy, Users, Sparkles, Code2 } from 'lucide-react';
 import { TEMUULEN_PROFILE, PORTFOLIO_PROJECTS } from '../data/portfolioData';
 
 interface PortfolioHomeProps {
@@ -66,16 +66,6 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({
                 <Users className="w-4 h-4" />
                 <span>Multiplayer Тэмцээн</span>
               </button>
-
-              <a
-                href={TEMUULEN_PROFILE.vercelLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold px-4 py-3 rounded-2xl transition-all flex items-center gap-1.5 text-sm"
-              >
-                <ExternalLink className="w-4 h-4 text-emerald-400" />
-                <span>Vercel дээр нээх</span>
-              </a>
             </div>
           </div>
 
@@ -157,19 +147,10 @@ export const PortfolioHome: React.FC<PortfolioHomeProps> = ({
                   <div className="flex gap-2">
                     <button
                       onClick={onStartTyperacer}
-                      className="flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs py-2 rounded-xl transition-all shadow-[0_0_12px_rgba(16,185,129,0.2)] text-center"
+                      className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs py-2.5 rounded-xl transition-all shadow-[0_0_12px_rgba(16,185,129,0.2)] text-center"
                     >
                       Шууд Тоглох ⌨️
                     </button>
-                    <a
-                      href={TEMUULEN_PROFILE.vercelLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 bg-slate-800 hover:bg-slate-700 text-emerald-400 rounded-xl transition-colors border border-slate-700"
-                      title="Vercel дээр нээх"
-                    >
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
                   </div>
                 ) : null}
               </div>
